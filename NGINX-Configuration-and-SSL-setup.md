@@ -1,6 +1,99 @@
 ## NGINX Configuration 
 
-In this section, we will set up NGINX as a reverse proxy for the application and configure SSL to secure the connection using Let's Encrypt. This ensures that the application is accessible through a domain name and that all communications are encrypted. This provides a simple and detailed explanation of the NGINX configuration used to route requests to different backend services based on the environment (production, development, staging). 
+In this section, we will set up NGINX as a reverse proxy for the application and configure SSL to secure the connection using Let's Encrypt. This ensures that the application is accessible through a domain name and that all communications are encrypted. This provides a simple and detailed explanation of the NGINX configuration used to route requests to different backend services based on the environment (production, development, staging).
+
+The configuration is stored in the previously created .conf file in the /etc/nginx/conf.d dirctory
+```sh
+# Define upstream services
+upstream app {
+    server localhost:7001;
+}
+
+upstream app_dev {
+    server localhost:7002;
+}
+
+upstream app_staging {
+    server localhost:7003;
+}
+
+# Redirect HTTP to HTTPS for api-python.boilerplate.hng.tech
+server {
+    listen 80;
+    server_name api-python.boilerplate.hng.tech;
+    return 301 https://$host$request_uri;
+}
+
+# HTTPS server for api-python.boilerplate.hng.tech
+server {
+    listen 443 ssl;
+    server_name api-python.boilerplate.hng.tech;
+
+    ssl_certificate /etc/letsencrypt/live/api-python.boilerplate.hng.tech/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api-python.boilerplate.hng.tech/privkey.pem;
+
+    location / {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_pass http://app;  # Use the upstream block for 'app'
+    }
+}
+
+# Redirect HTTP to HTTPS for deployment.api-python.boilerplate.hng.tech
+server {
+    listen 80;
+    server_name deployment.api-python.boilerplate.hng.tech;
+    return 301 https://$host$request_uri;
+}
+
+# HTTPS server for deployment.api-python.boilerplate.hng.tech
+server {
+    listen 443 ssl;
+    server_name deployment.api-python.boilerplate.hng.tech;
+
+    ssl_certificate /etc/letsencrypt/live/api-python.boilerplate.hng.tech/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api-python.boilerplate.hng.tech/privkey.pem;
+
+    location / {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_pass http://app_dev;  # Use the upstream block for 'app_dev'
+    }
+}
+
+# Redirect HTTP to HTTPS for staging.api-python.boilerplate.hng.tech
+server {
+    listen 80;
+    server_name staging.api-python.boilerplate.hng.tech;
+    return 301 https://$host$request_uri;
+}
+
+# HTTPS server for staging.api-python.boilerplate.hng.tech
+server {
+    listen 443 ssl;
+    server_name staging.api-python.boilerplate.hng.tech;
+
+    ssl_certificate /etc/letsencrypt/live/api-python.boilerplate.hng.tech/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/api-python.boilerplate.hng.tech/privkey.pem;
+
+    location / {
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_pass http://app_staging;  # Use the upstream block for 'app_staging'
+    }
+}
+
+```
+ 
 
 ### Upstream Services
 
