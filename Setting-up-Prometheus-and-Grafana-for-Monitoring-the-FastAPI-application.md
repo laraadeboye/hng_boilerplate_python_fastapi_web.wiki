@@ -77,8 +77,39 @@ sudo mv grafana.ini /etc/grafana/grafana.ini
 
 ## Step 5: Configure Data Retention and Access Control
 1. Set Up Data Retention in Prometheus: Edit the prometheus.yml file to configure data retention:
+* If you are starting Prometheus with a configuration file, ensure you include the retention flag:
 ```sh
-storage.tsdb.retention.time: 30d
+./prometheus --config.file=prometheus.yml --storage.tsdb.retention.time=30d
+```
+or 
+* Add the following line to the prometheus.yml file under the global section:
+```sh
+global:
+  scrape_interval: 15s
+storage:
+  tsdb:
+    retention: 30d
+
+```
+* Restart Prometheus:
+```sh
+systemctl restart prometheus
+```
+
+sample config file with rentention configuration set:
+```sh
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+storage:
+  tsdb:
+    retention: 30d
+
 ```
 2. Configure Access Control in Grafana:
 - Go to **Server Admin** > **Users**.
@@ -91,3 +122,30 @@ storage.tsdb.retention.time: 30d
 2. Document Configuration Details:
 * Explain how to access and manage dashboards.
 * Provide troubleshooting tips and best practices.
+
+## Other commands when working with Prometheus and Grafana
+1. Reload Prometheus Configuration
+```sh
+kill -HUP $(pgrep prometheus)
+```
+2. Ensure Prometheus is running by checking the status:
+```sh
+systemctl status prometheus
+
+```
+3. Check the configuration file for errors using:
+```sh
+./promtool check config prometheus.yml
+
+```
+
+4. Ensure Grafana is running:
+```sh
+systemctl status grafana-server
+
+```
+5. Check logs for errors:
+```sh
+sudo journalctl -u grafana-server
+
+```
