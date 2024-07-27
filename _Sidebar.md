@@ -10,7 +10,7 @@
 * [RabbitMQ](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#rabbitmq)
 * [Cloning of repo and creating of app directories](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#cloning-of-repo-and-creating-of-app-directories)
 # Deployment with Systemd
-* [Deployment with Systemd](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Deployment-with-Systemd)
+* [Deployment with Systemd](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Deployment-with-Systemd)
 # NGINX Reverse Proxy Setup and SSL Configuration
 * [NGINX Configuration](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/NGINX-Configuration-and-SSL-setup#nginx-configuration)
 * [Upstream Services](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/NGINX-Configuration-and-SSL-setup#upstream-services)
