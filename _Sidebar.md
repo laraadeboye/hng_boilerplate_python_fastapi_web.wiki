@@ -1,9 +1,9 @@
-Home
-[General Overview](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#general-overview)
-[Scope](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#scope)
-[Application Overview](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#application-overview)
-[Objective](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#objective)
-Setting up the remote server and installing prerequisites
+# Home
+* [General Overview](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#general-overview)
+* [Scope](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#scope)
+* [Application Overview](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#application-overview)
+* [Objective](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki#objective)
+# Setting up the remote server and installing prerequisites
 [Introduction](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#introduction)
 [Server Setup](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#server-setup)
 [PostgreSQL Setup](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#postgresql-setup)
