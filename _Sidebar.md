@@ -3,12 +3,12 @@
 * [Scope](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Home-1#scope)
 * [Objective](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Home-1#objective)
 # Setting up the remote server and installing prerequisites
-* [Introduction](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#introduction)
-* [Server Setup](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#server-setup)
-* [PostgreSQL Setup](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#postgresql-setup)
-* [NGINX installation](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#nginx-installation)
-* [RabbitMQ](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#rabbitmq)
-* [Cloning of repo and creating of app directories](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#cloning-of-repo-and-creating-of-app-directories)
+* [Introduction](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#introduction)
+* [Server Setup](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#server-setup)
+* [PostgreSQL Setup](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#postgresql-setup)
+* [NGINX installation](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#nginx-installation)
+* [RabbitMQ](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#rabbitmq)
+* [Cloning of repo and creating of app directories](https://github.com/laraadeboye/hng_boilerplate_python_fastapi_web/wiki/Setting-up-the-remote-server-and-installing-prerequisites#cloning-of-repo-and-creating-of-app-directories)
 # Deployment with Systemd
 * [Deployment with Systemd](https://github.com/hngprojects/hng_boilerplate_python_fastapi_web/wiki/Deployment-with-Systemd)
 # NGINX Reverse Proxy Setup and SSL Configuration
